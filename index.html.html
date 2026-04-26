@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>小红书爆款标题生成器 Pro</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    background: #f6f6f6;
+}
+
+.container {
+    max-width: 640px;
+    margin: 40px auto;
+    background: #fff;
+    padding: 28px;
+    border-radius: 18px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+h1 {
+    text-align: center;
+    color: #ff2442;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #ddd;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #ff2442;
+}
+
+.buttons {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #ff2442;
+    color: #fff;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+.results {
+    margin-top: 25px;
+}
+
+.title-item {
+    background: #fff0f3;
+    border-left: 4px solid #ff2442;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.copy-btn {
+    position: absolute;
+    right: 10px;
+    top: 10px;
+    font-size: 12px;
+    background: #ff2442;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 8px;
+    cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🔥 小红书爆款标题生成器 Pro</h1>
+
+    <input id="topic" type="text" placeholder="输入主题，例如：减肥 / 副业 / 护肤 / 穿搭">
+
+    <div class="buttons">
+        <button onclick="generateTitles()">生成标题</button>
+    </div>
+
+    <div class="results" id="results"></div>
+</div>
+
+<script>
+
+const emojis = ["🔥","😭","✨","绝了","疯了","救命","必看","离谱","真香","崩溃"];
+
+function randomEmoji() {
+    return emojis[Math.floor(Math.random() * emojis.length)];
+}
+
+function generateTitles() {
+    const topic = document.getElementById("topic").value.trim();
+    const resultsDiv = document.getElementById("results");
+
+    if (!topic) {
+        alert("先输入主题！");
+        return;
+    }
+
+    const styles = [
+
+        // 种草风
+        () => `${randomEmoji()}这个${topic}我真的无限回购！太值了`,
+        () => `${topic}推荐｜用过才敢说真的好用`,
+        
+        // 逆袭风
+        () => `我靠${topic}翻身了，说真的不夸张`,
+        () => `${topic}让我彻底改变人生轨迹…`,
+        
+        // 情绪风
+        () => `救命…${topic}居然可以这样？${randomEmoji()}`,
+        () => `我真的被${topic}整破防了${randomEmoji()}`,
+        
+        // 争议风
+        () => `${topic}就是智商税？我忍不住说实话`,
+        () => `别再被${topic}骗了！真相很扎心`,
+        
+        // 干货风
+        () => `${topic}最全攻略，一篇讲透`,
+        () => `新手做${topic}，这5点必须知道`,
+        
+        // 夸张风
+        () => `我发誓这是我见过最离谱的${topic}`,
+        () => `${topic}居然能这么猛？刷新认知`,
+        
+        // 反转风
+        () => `以为${topic}很难，结果我错了`,
+        () => `${topic}根本不是你想的那样！`,
+        
+        // 清单风
+        () => `${topic}避坑指南｜踩雷总结`,
+        () => `${topic}必做清单✔建议收藏`,
+        
+        // 成长风
+        () => `普通人如何靠${topic}逆袭？`,
+        () => `${topic}让我悄悄变强了`,
+        
+        // 种草加强
+        () => `这个${topic}真的会上瘾…${randomEmoji()}`
+    ];
+
+    let titles = [];
+
+    for (let i = 0; i < 10; i++) {
+        const randomStyle = styles[Math.floor(Math.random() * styles.length)];
+        titles.push(randomStyle());
+    }
+
+    let html = "";
+    titles.forEach((title, index) => {
+        html += `
+        <div class="title-item">
+            ${index + 1}. ${title}
+            <button class="copy-btn" onclick="copyText(this)">复制</button>
+        </div>
+        `;
+    });
+
+    resultsDiv.innerHTML = html;
+}
+
+function copyText(btn) {
+    const text = btn.parentElement.innerText.replace("复制", "").trim();
+    navigator.clipboard.writeText(text);
+    btn.innerText = "已复制";
+    setTimeout(() => btn.innerText = "复制", 1000);
+}
+
+</script>
+
+</body>
+</html>
